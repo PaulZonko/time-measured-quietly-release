@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="quiet-time measured">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A quiet visual elapsed-time timer. See time accumulate without targets, deadlines or pressure. Free, private and browser-based.">
+  <title>Time Measured Quietly | quietlyexisting.uk</title>
+  <link rel="stylesheet" href="time.css">
+  <link rel="icon" href="data:,">
+  <script src="time-grid.js" defer></script>
+  <script src="time-controls.js" defer></script>
+  <script src="measured.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>time measured quietly<span>.</span></h1>
+      <p class="observed-phrase">Time passing, without pressure.</p>
+    </header>
+    <div class="field" id="time-layers">
+      <div class="layer seconds"><span class="layer-label"><span class="sr-only">Seconds: </span><span data-time-value="seconds"></span></span><div class="marks" aria-hidden="true"></div></div>
+      <div class="layer minutes"><span class="layer-label"><span class="sr-only">Minutes: </span><span data-time-value="minutes"></span></span><div class="marks" aria-hidden="true"></div></div>
+      <div class="layer hours"><span class="layer-label"><span class="sr-only">Hours: </span><span data-time-value="hours"></span></span><div class="marks" aria-hidden="true"></div></div>
+    </div>
+    <p id="timer-status" class="sr-only" role="status"></p>
+    <div class="controls">
+      <button type="button" id="play" class="quiet-icon-button" aria-label="Start" data-tooltip="Start">
+        <svg class="transport-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path class="play-icon" d="M4 2.5v11L13 8Z" fill="currentColor"/>
+          <path class="pause-icon" d="M5.5 3v10m5-10v10" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+      <button type="button" id="reset" class="quiet-icon-button" aria-label="Reset" data-tooltip="Reset" disabled>
+        <svg class="transport-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M3 5a5.75 5.75 0 1 1-.5 5M3 2.5V6h3.5"/>
+        </svg>
+      </button>
+      <button type="button" id="show-labels" class="quiet-icon-button" aria-label="Hide elapsed time values" aria-controls="time-layers" aria-pressed="true" data-tooltip="Hide elapsed time values">
+        <svg class="eye-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M1 8s2.5-4.25 7-4.25S15 8 15 8s-2.5 4.25-7 4.25S1 8 1 8Z"/>
+          <circle cx="8" cy="8" r="1.75"/>
+          <path class="eye-slash" d="m2 2 12 12"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+  <div class="observed-info">
+    <button type="button" id="info-button" class="quiet-icon-button" aria-label="About Time Measured Quietly" aria-controls="info-note" aria-expanded="false"><span class="info-icon" aria-hidden="true">i</span></button>
+    <aside id="info-note" aria-labelledby="info-heading" tabindex="0" hidden>
+      <h2 id="info-heading">About</h2>
+      <p>I made this as a quiet way to see how much time has passed, without needing to set a deadline or watch a numerical stopwatch.</p>
+      <p>Filled marks represent elapsed time. Pink represents the time currently passing. Outlined marks represent the remaining space within each time scale.</p>
+      <p>Start whenever you like. Pause when you need to. Reset when you're ready.</p>
+      <p>There is no target to reach.</p>
+      <p>The eye symbol reveals or hides the precise values.</p>
+      <p>It's free. There are no accounts, no adverts and no tracking.</p>
+      <p><strong>Made for myself. Shared with everyone.</strong></p>
+      <hr>
+      <h2>A small note</h2>
+      <p>This timer is intended for everyday awareness of elapsed time and should not be relied upon for safety-critical purposes. It stops accumulating after 24 hours.</p>
+    </aside>
+  </div>
+</body>
+</html>
